@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papa — Happy Father's Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#162032;
+    --night-deep:#0e1622;
+    --marigold:#E8A33D;
+    --marigold-bright:#F3BE5C;
+    --maroon:#9C2B2B;
+    --parchment:#F3E6C9;
+    --parchment-soft:#EEDDB9;
+    --gold-line:#C9A659;
+    --ink:#2B1E12;
+    --cream-text:#F4ECD8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--night);
+    color:var(--cream-text);
+    font-family:'Literata', serif;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  .display{font-family:'Yatra One', cursive; font-weight:400;}
+  .utility{font-family:'Rajdhani', sans-serif; font-weight:600; letter-spacing:0.18em; text-transform:uppercase;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:6rem 1.5rem 4rem;
+    background:
+      radial-gradient(ellipse 900px 600px at 50% 8%, rgba(232,163,61,0.30), transparent 65%),
+      radial-gradient(ellipse 1200px 800px at 50% 110%, rgba(156,43,43,0.25), transparent 60%),
+      linear-gradient(180deg, var(--night-deep) 0%, var(--night) 55%, var(--night-deep) 100%);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(rgba(244,236,216,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    pointer-events:none;
+    opacity:0.5;
+  }
+  .eyebrow{
+    color:var(--marigold);
+    font-size:0.85rem;
+    margin-bottom:1.4rem;
+    opacity:0;
+    animation: fadeUp 0.8s ease forwards 0.1s;
+  }
+  .hero h1{
+    font-size:clamp(4.5rem, 16vw, 11rem);
+    line-height:0.92;
+    color:var(--parchment);
+    text-shadow: 0 0 50px rgba(232,163,61,0.35), 0 6px 0 rgba(0,0,0,0.25);
+    letter-spacing:0.01em;
+    opacity:0;
+    animation: fadeUp 0.9s ease forwards 0.3s;
+  }
+  .eq{
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:6px;
+    height:42px;
+    margin:1.6rem 0 1.8rem;
+    opacity:0;
+    animation: fadeUp 0.9s ease forwards 0.55s;
+  }
+  .eq span{
+    width:7px;
+    background:linear-gradient(180deg, var(--marigold-bright), var(--maroon));
+    border-radius:3px;
+    animation: bounce 1.1s ease-in-out infinite;
+  }
+  .eq span:nth-child(1){height:14px; animation-delay:0s;}
+  .eq span:nth-child(2){height:30px; animation-delay:0.12s;}
+  .eq span:nth-child(3){height:42px; animation-delay:0.24s;}
+  .eq span:nth-child(4){height:20px; animation-delay:0.36s;}
+  .eq span:nth-child(5){height:36px; animation-delay:0.48s;}
+  .eq span:nth-child(6){height:16px; animation-delay:0.6s;}
+  .eq span:nth-child(7){height:28px; animation-delay:0.72s;}
+  @keyframes bounce{
+    0%, 100%{transform:scaleY(0.35); opacity:0.7;}
+    50%{transform:scaleY(1); opacity:1;}
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .hero p.tagline{
+    max-width:34ch;
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--parchment-soft);
+    opacity:0;
+    animation: fadeUp 0.9s ease forwards 0.75s;
+  }
+
+  /* ---------- CASSETTE / PLAYER ---------- */
+  .cassette-wrap{
+    margin-top:3rem;
+    width:100%;
+    max-width:430px;
+    opacity:0;
+    animation: fadeUp 1s ease forwards 1s;
+  }
+  .cassette{
+    background:linear-gradient(155deg, #2a3a52, #18253a 60%);
+    border:1px solid rgba(201,166,89,0.35);
+    border-radius:18px;
+    padding:1.3rem 1.3rem 1.4rem;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .cassette-label{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:0.9rem;
+    padding-bottom:0.7rem;
+    border-bottom:1px dashed rgba(201,166,89,0.4);
+  }
+  .cassette-label .side{
+    color:var(--marigold);
+    font-size:0.72rem;
+  }
+  .cassette-label .song-title{
+    font-family:'Literata', serif;
+    font-style:italic;
+    font-size:0.95rem;
+    color:var(--parchment);
+    text-align:right;
+  }
+  .cassette-label .song-sub{
+    display:block;
+    font-family:'Rajdhani', sans-serif;
+    font-style:normal;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    color:var(--parchment-soft);
+    opacity:0.7;
+    text-align:right;
+  }
+  .cassette-body{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+  }
+  .play-toggle{
+    flex:0 0 auto;
+    width:52px; height:52px;
+    border-radius:50%;
+    border:1px solid rgba(201,166,89,0.5);
+    background:linear-gradient(155deg, var(--marigold-bright), var(--marigold));
+    color:var(--night-deep);
+    font-size:1.1rem;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition: transform 0.2s ease;
+  }
+  .play-toggle:hover{transform:scale(1.06);}
+  .play-toggle:active{transform:scale(0.95);}
+  .cassette-eq{
+    flex:1;
+    display:flex;
+    align-items:flex-end;
+    gap:5px;
+    height:34px;
+  }
+  .cassette-eq span{
+    width:6px;
+    border-radius:3px;
+    background:linear-gradient(180deg, var(--marigold-bright), var(--maroon));
+    animation: bounce 1.1s ease-in-out infinite;
+    animation-play-state:paused;
+    opacity:0.45;
+  }
+  .cassette-eq.playing span{animation-play-state:running; opacity:1;}
+  .cassette-eq span:nth-child(1){height:10px; animation-delay:0s;}
+  .cassette-eq span:nth-child(2){height:24px; animation-delay:0.1s;}
+  .cassette-eq span:nth-child(3){height:34px; animation-delay:0.2s;}
+  .cassette-eq span:nth-child(4){height:16px; animation-delay:0.3s;}
+  .cassette-eq span:nth-child(5){height:28px; animation-delay:0.4s;}
+  .cassette-eq span:nth-child(6){height:12px; animation-delay:0.5s;}
+  .cassette-eq span:nth-child(7){height:22px; animation-delay:0.6s;}
+  .cassette-eq span:nth-child(8){height:30px; animation-delay:0.7s;}
+  .cassette-hint{
+    margin-top:0.8rem;
+    font-family:'Rajdhani', sans-serif;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(244,236,216,0.45);
+    text-align:center;
+  }
+
+  /* ---------- START OVERLAY ---------- */
+  .start-overlay{
+    position:fixed; inset:0;
+    z-index:999;
+    background:
+      radial-gradient(ellipse 900px 600px at 50% 35%, rgba(232,163,61,0.25), transparent 65%),
+      var(--night-deep);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:2rem;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+  .start-overlay.hidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .start-overlay .eyebrow{margin-bottom:0.6rem;}
+  .start-overlay h2{
+    font-family:'Yatra One', cursive;
+    font-size:clamp(2.2rem, 7vw, 3.2rem);
+    color:var(--parchment);
+    margin-bottom:1rem;
+  }
+  .start-overlay p{
+    color:var(--parchment-soft);
+    font-style:italic;
+    max-width:30ch;
+    margin-bottom:2.2rem;
+  }
+  .start-btn{
+    display:flex; align-items:center; gap:0.7rem;
+    background:linear-gradient(155deg, var(--marigold-bright), var(--marigold));
+    color:var(--night-deep);
+    border:none;
+    border-radius:50px;
+    padding:1rem 2rem;
+    font-family:'Rajdhani', sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    cursor:pointer;
+    box-shadow:0 18px 40px rgba(232,163,61,0.3);
+    transition: transform 0.2s ease;
+  }
+  .start-btn:hover{transform:scale(1.04);}
+  .start-btn:active{transform:scale(0.97);}
+
+  /* ---------- MINI PLAYER ---------- */
+  .mini-player{
+    position:fixed;
+    right:1.2rem;
+    bottom:1.2rem;
+    z-index:500;
+    display:flex;
+    align-items:center;
+    gap:0.7rem;
+    background:rgba(22,32,50,0.92);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(201,166,89,0.35);
+    border-radius:50px;
+    padding:0.55rem 1.1rem 0.55rem 0.55rem;
+    box-shadow:0 18px 40px rgba(0,0,0,0.4);
+    opacity:0;
+    transform:translateY(12px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .mini-player.visible{opacity:1; transform:translateY(0);}
+  .mini-player .play-toggle{width:40px; height:40px; font-size:0.85rem;}
+  .mini-player .mini-eq{display:flex; align-items:flex-end; gap:3px; height:18px;}
+  .mini-player .mini-eq span{
+    width:3px; border-radius:2px;
+    background:var(--marigold);
+    animation: bounce 1.1s ease-in-out infinite;
+    animation-play-state:paused;
+    opacity:0.4;
+  }
+  .mini-player .mini-eq.playing span{animation-play-state:running; opacity:1;}
+  .mini-player .mini-eq span:nth-child(1){height:6px;}
+  .mini-player .mini-eq span:nth-child(2){height:16px; animation-delay:0.15s;}
+  .mini-player .mini-eq span:nth-child(3){height:10px; animation-delay:0.3s;}
+  .mini-player .mini-label{
+    font-family:'Rajdhani', sans-serif;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--parchment-soft);
+  }
+
+  .scroll-hint{
+    margin-top:3rem;
+    color:var(--parchment-soft);
+    opacity:0;
+    animation: fadeUp 1s ease forwards 1.2s, drift 2.4s ease-in-out infinite 2.1s;
+    font-size:1.4rem;
+  }
+  @keyframes drift{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(8px);}
+  }
+
+  /* ---------- DIVIDER ---------- */
+  .eq-divider{
+    display:flex; align-items:flex-end; justify-content:center; gap:5px;
+    height:26px; padding:3rem 0;
+    background:var(--night);
+  }
+  .eq-divider span{
+    width:5px; border-radius:3px;
+    background:rgba(201,166,89,0.55);
+    animation: bounce 1.4s ease-in-out infinite;
+  }
+  .eq-divider span:nth-child(odd){height:10px; animation-delay:0.1s;}
+  .eq-divider span:nth-child(even){height:22px; animation-delay:0.4s;}
+  .eq-divider span:nth-child(3n){height:16px; animation-delay:0.7s;}
+
+  /* ---------- LETTER ---------- */
+  .letter-section{
+    background:var(--night);
+    padding:1rem 1.5rem 5rem;
+    display:flex;
+    justify-content:center;
+  }
+  .letter{
+    max-width:680px;
+    width:100%;
+    background:var(--parchment);
+    color:var(--ink);
+    border-radius:6px;
+    padding:clamp(2rem, 5vw, 3.6rem);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.04);
+    position:relative;
+    transform:rotate(-0.6deg);
+  }
+  .letter::before{
+    content:"";
+    position:absolute;
+    top:-10px; left:50%;
+    transform:translateX(-50%) rotate(2deg);
+    width:90px; height:26px;
+    background:rgba(232,163,61,0.55);
+    border:1px solid rgba(232,163,61,0.7);
+  }
+  .letter .salutation{
+    font-family:'Yatra One', cursive;
+    font-size:2.4rem;
+    color:var(--maroon);
+    margin-bottom:1.4rem;
+  }
+  .letter p{
+    font-size:1.08rem;
+    line-height:1.85;
+    margin-bottom:1.3rem;
+  }
+  .letter .loud{
+    font-family:'Rajdhani', sans-serif;
+    font-weight:700;
+    letter-spacing:0.04em;
+    color:var(--maroon);
+  }
+  .letter .sign{
+    margin-top:2rem;
+    font-family:'Yatra One', cursive;
+    font-size:1.6rem;
+    color:var(--maroon);
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-section{
+    background:linear-gradient(180deg, var(--night) 0%, var(--night-deep) 100%);
+    padding:1rem 1.5rem 6rem;
+  }
+  .gallery-heading{
+    text-align:center;
+    max-width:560px;
+    margin:0 auto 3.5rem;
+  }
+  .gallery-heading h2{
+    font-family:'Yatra One', cursive;
+    font-size:clamp(2.4rem, 6vw, 3.6rem);
+    color:var(--marigold);
+    margin-bottom:0.8rem;
+  }
+  .gallery-heading p{
+    color:var(--parchment-soft);
+    font-style:italic;
+    opacity:0.85;
+  }
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:2.6rem 1.8rem;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .polaroid{
+    background:var(--parchment);
+    padding:0.7rem 0.7rem 1.1rem;
+    border-radius:3px;
+    box-shadow:0 18px 35px rgba(0,0,0,0.4);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor:default;
+  }
+  .polaroid:nth-child(1){transform:rotate(-3deg);}
+  .polaroid:nth-child(2){transform:rotate(2.5deg);}
+  .polaroid:nth-child(3){transform:rotate(-2deg);}
+  .polaroid:nth-child(4){transform:rotate(3deg);}
+  .polaroid:nth-child(5){transform:rotate(-2.5deg);}
+  .polaroid:nth-child(6){transform:rotate(2deg);}
+  .polaroid:nth-child(7){transform:rotate(-1.5deg);}
+  .polaroid:hover{
+    transform:rotate(0deg) scale(1.045) translateY(-6px);
+    box-shadow:0 26px 50px rgba(0,0,0,0.5);
+  }
+  .polaroid img{
+    width:100%;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    display:block;
+    filter:saturate(0.96) contrast(1.02);
+  }
+  .polaroid figcaption{
+    margin-top:0.8rem;
+    color:var(--ink);
+    font-family:'Literata', serif;
+    font-style:italic;
+    font-size:0.92rem;
+    line-height:1.4;
+    text-align:center;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    background:var(--night-deep);
+    text-align:center;
+    padding:5rem 1.5rem 4rem;
+    position:relative;
+  }
+  .footer h3{
+    font-family:'Yatra One', cursive;
+    font-size:clamp(2.6rem, 8vw, 4.5rem);
+    color:var(--parchment);
+    margin-bottom:1rem;
+  }
+  .footer .accent{color:var(--marigold);}
+  .footer p{
+    color:var(--parchment-soft);
+    font-style:italic;
+    max-width:32ch;
+    margin:0 auto 2rem;
+  }
+  .footer .small{
+    font-family:'Rajdhani', sans-serif;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    color:rgba(244,236,216,0.45);
+  }
+
+  @media (max-width:480px){
+    .letter{padding:1.7rem;}
+    .letter .salutation{font-size:2rem;}
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgAudio" src="audio/papas-song.mp3" loop preload="auto"></audio>
+
+<div class="start-overlay" id="startOverlay">
+  <div class="eyebrow utility">Father's Day</div>
+  <h2 class="display">Press play, Papa</h2>
+  <p>This little site sounds better with its soundtrack on.</p>
+  <button class="start-btn" id="startBtn">▶ &nbsp;Surmayee Ankhiyon Mein</button>
+</div>
+
+<div class="mini-player" id="miniPlayer">
+  <button class="play-toggle" id="miniToggle" aria-label="Pause song">❚❚</button>
+  <div class="mini-eq playing" id="miniEq" aria-hidden="true"><span></span><span></span><span></span></div>
+  <span class="mini-label">Papa's Song</span>
+</div>
+
+<section class="hero">
+  <div class="eyebrow utility">Father's Day</div>
+  <h1 class="display">Papa</h1>
+  <div class="eq" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <p class="tagline">They say you have the loudest voice in the house. Turns out you have the biggest heart in it too.</p>
+
+  <div class="cassette-wrap">
+    <div class="cassette">
+      <div class="cassette-label">
+        <span class="side utility">Side A — Papa's Song</span>
+        <span class="song-title">Surmayee Ankhiyon Mein
+          <span class="song-sub">ILAIYARAAJA &amp; K.J. YESUDAS — SADMA, 1983</span>
+        </span>
+      </div>
+      <div class="cassette-body">
+        <button class="play-toggle" id="cassetteToggle" aria-label="Play Papa's song">▶</button>
+        <div class="cassette-eq" id="cassetteEq" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="cassette-hint" id="cassetteHint">Tap to play the full song</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">↓</div>
+</section>
+
+<div class="eq-divider" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<section class="letter-section">
+  <div class="letter">
+    <div class="salutation">Papa,</div>
+    <p>Let's be honest — we usually hear you before we see you. From the kitchen, from the parking lot, from three rooms away with the TV already on. You have never once said anything quietly in your life, and we genuinely wouldn't have it any other way.</p>
+    <p>Because somewhere between the booming <span class="loud">"KHANA READY HAI"</span> and the even louder <span class="loud">"WHO LEFT THE LIGHT ON"</span>, we figured out that your voice was never really the loudest thing about you. Your love is. You just happen to say everything the same way — full volume, no filters, completely unembarrassed.</p>
+    <p>You carried us across actual rivers, on rickety little bridges, holding tighter than the bridge ever could. You held a newborn so gently you nearly forgot how to use that big voice at all. You showed up breathless on snowy hills, sunburnt at water parks, and somehow always ready for "one more photo." You're still pulling us in for one more hug in every garden we walk through.</p>
+    <p>So here's to you — the man who never had to raise his voice to be heard, because he never once lowered the volume on his love either.</p>
+    <p>Happy Father's Day, Papa. Keep being loud. We will never stop listening.</p>
+    <div class="sign">With all our love (said quietly, for once) —<br>Your loudest fans</div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="gallery-heading">
+    <h2 class="display">Loud and Clear</h2>
+    <p>A few of the moments that needed no volume at all.</p>
+  </div>
+  <div class="gallery">
+    <figure class="polaroid">
+      <img src="images/photo1.jpg" alt="Papa hugging his son on a snowy hillside" loading="lazy">
+      <figcaption>Holding on tight, on a slope as slippery as your jokes.</figcaption>
+    </figure>
+    <figure class="polaroid">
+      <img src="images/photo2.jpg" alt="Papa cradling a newborn baby" loading="lazy">
+      <figcaption>The quietest you've ever been — and the loudest your love has ever felt.</figcaption>
+    </figure>
+    <figure class="polaroid">
+      <img src="images/photo3.jpg" alt="Papa with the kids at a water park" loading="lazy">
+      <figcaption>Splashes, sunscreen, and your voice carrying clean across the water park.</figcaption>
+    </figure>
+    <figure class="polaroid">
+      <img src="images/photo4.jpg" alt="Papa talking with his grown son at sunset in the mountains" loading="lazy">
+      <figcaption>Same hills, same booming laugh, twenty years of conversations.</figcaption>
+    </figure>
+    <figure class="polaroid">
+      <img src="images/photo5.jpg" alt="Papa carrying a child across a river on a ladder bridge" loading="lazy">
+      <figcaption>Carrying us across — the rivers, and everything since.</figcaption>
+    </figure>
+    <figure class="polaroid">
+      <img src="images/photo6.jpg" alt="Papa with his daughter in the misty hills" loading="lazy">
+      <figcaption>Misty hills, pink pom-pom hat, and an arm that never lets go.</figcaption>
+    </figure>
+    <figure class="polaroid">
+      <img src="images/photo7.jpg" alt="Papa hugging his daughter in a flower garden" loading="lazy">
+      <figcaption>Among all the flowers, still the safest place to put your head.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="eq-divider" aria-hidden="true" style="padding-bottom:2.5rem;">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <h3 class="display">Happy Father's <span class="accent">Day</span></h3>
+  <p>However loud the room gets, Papa, you're still our favourite sound in it.</p>
+  <div class="small">Made with love, for the man who is never, ever quiet about his love</div>
+</footer>
+
+<script>
+  const audio = document.getElementById('bgAudio');
+  const overlay = document.getElementById('startOverlay');
+  const startBtn = document.getElementById('startBtn');
+  const miniPlayer = document.getElementById('miniPlayer');
+  const miniToggle = document.getElementById('miniToggle');
+  const miniEq = document.getElementById('miniEq');
+  const cassetteToggle = document.getElementById('cassetteToggle');
+  const cassetteEq = document.getElementById('cassetteEq');
+  const cassetteHint = document.getElementById('cassetteHint');
+
+  function setPlayingUI(isPlaying){
+    miniToggle.textContent = isPlaying ? '❚❚' : '▶';
+    cassetteToggle.textContent = isPlaying ? '❚❚' : '▶';
+    miniEq.classList.toggle('playing', isPlaying);
+    cassetteEq.classList.toggle('playing', isPlaying);
+    cassetteHint.textContent = isPlaying ? 'Now playing — tap to pause' : 'Tap to play the full song';
+  }
+
+  function beginPlayback(){
+    audio.play().catch(()=>{});
+    overlay.classList.add('hidden');
+    miniPlayer.classList.add('visible');
+    setPlayingUI(true);
+  }
+
+  function togglePlayback(){
+    if(audio.paused){
+      audio.play().catch(()=>{});
+    } else {
+      audio.pause();
+    }
+  }
+
+  startBtn.addEventListener('click', beginPlayback);
+  miniToggle.addEventListener('click', togglePlayback);
+  cassetteToggle.addEventListener('click', function(){
+    if(overlay.classList.contains('hidden')){
+      togglePlayback();
+    } else {
+      beginPlayback();
+    }
+  });
+
+  audio.addEventListener('play', ()=>{ setPlayingUI(true); miniPlayer.classList.add('visible'); });
+  audio.addEventListener('pause', ()=> setPlayingUI(false));
+</script>
+</body>
+</html>
